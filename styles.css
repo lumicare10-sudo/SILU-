@@ -1,0 +1,283 @@
+:root{--verde:#2F6F4F;--verde-cl:#7ED1A8;--mango:#F5A623;--crema:#F7F5EF;--gris:#2B2B2B;--blanco:#FFFFFF;--sombra:0 4px 24px rgba(47,111,79,0.12);--radio:16px;--trans:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Open Sans',sans-serif;background:var(--crema);color:var(--gris);overflow-x:hidden}
+a{text-decoration:none;color:inherit;cursor:pointer}
+button{cursor:pointer;border:none;outline:none;font-family:'Montserrat',sans-serif}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin-bottom:1rem}
+.section-sub{font-size:1.05rem;color:#666;line-height:1.7;margin-bottom:2.5rem}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:'Montserrat',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:rgba(47,111,79,0.1);color:var(--verde);padding:6px 14px;border-radius:100px}
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.55s ease,transform 0.55s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.page{display:none}
+.page.active{display:block}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(247,245,239,0.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:var(--trans)}
+#nav.scrolled{box-shadow:0 2px 20px rgba(47,111,79,0.15)}
+#nav{overflow:hidden}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px;max-width:1200px;margin:0 auto;padding:0 24px}
+.nav-logo{display:flex;align-items:center;cursor:pointer;margin:0;padding:0}
+.nav-logo-img{height:48px;max-height:100%;width:auto;display:block;object-fit:contain;margin:0;padding:0}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.82rem;letter-spacing:0.5px;color:var(--gris);transition:color 0.2s;text-transform:uppercase;cursor:pointer}
+.nav-links a:hover,.nav-links a.active-link{color:var(--verde)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-controls{display:flex;align-items:center;gap:.5rem}
+.nav-select{appearance:none;background:#fff;border:1px solid rgba(47,111,79,.16);color:var(--gris);border-radius:999px;padding:8px 30px 8px 12px;font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.4px;line-height:1;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--verde) 50%),linear-gradient(135deg,var(--verde) 50%,transparent 50%);background-position:calc(100% - 16px) calc(50% - 2px),calc(100% - 11px) calc(50% - 2px);background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.nav-select:focus{outline:none;border-color:var(--verde)}
+.nav-cta{background:var(--verde);color:#fff;font-size:0.8rem;font-weight:700;letter-spacing:0.5px;padding:10px 22px;border-radius:100px;transition:var(--trans);text-transform:uppercase;display:inline-block;font-family:'Montserrat',sans-serif}
+.nav-cta:hover{background:#24573d;transform:translateY(-1px)}
+.cart-btn{position:relative;background:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background 0.2s}
+.cart-btn:hover{background:rgba(47,111,79,0.08)}
+.cart-badge{position:absolute;top:4px;right:4px;background:var(--mango);color:#fff;font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s}
+.cart-badge.show{opacity:1}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gris);border-radius:2px;transition:var(--trans)}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(247,245,239,0.97);backdrop-filter:blur(12px);padding:24px;z-index:999;flex-direction:column;gap:1rem;box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--gris);padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.06)}
+#section-inicio{padding:140px 0 80px;background:var(--crema);position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.hero-bubble{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.hb1{width:500px;height:500px;background:radial-gradient(circle,rgba(126,209,168,0.25),transparent);top:-100px;right:-100px}
+.hb2{width:400px;height:400px;background:radial-gradient(circle,rgba(245,166,35,0.15),transparent);bottom:-50px;left:-80px}
+.hb3{width:300px;height:300px;background:radial-gradient(circle,rgba(47,111,79,0.1),transparent);top:30%;left:40%}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(47,111,79,0.1);color:var(--verde);font-family:'Montserrat',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border-radius:100px;margin-bottom:1.5rem;border:1px solid rgba(47,111,79,0.2)}
+.hero-badge span{width:8px;height:8px;background:var(--verde-cl);border-radius:50%;display:inline-block;animation:pdot 2s infinite}
+@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.7}}
+.hero-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;margin-bottom:1.5rem}
+.av{color:var(--verde)}
+.am{color:var(--mango)}
+.hero-sub{font-size:1.1rem;line-height:1.75;color:#555;margin-bottom:2rem;max-width:440px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.btn-p{background:var(--verde);color:#fff;font-weight:700;font-size:0.9rem;padding:14px 32px;border-radius:100px;transition:var(--trans);font-family:'Montserrat',sans-serif;display:inline-block}
+.btn-p:hover{background:#24573d;transform:translateY(-2px);box-shadow:0 8px 24px rgba(47,111,79,0.3)}
+.btn-w{background:#25D366;color:#fff;font-weight:700;font-size:0.9rem;padding:14px 28px;border-radius:100px;display:inline-flex;align-items:center;gap:8px;transition:var(--trans);font-family:'Montserrat',sans-serif}
+.btn-w:hover{background:#1db954;transform:translateY(-2px)}
+.hero-tags{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-tag{font-size:0.82rem;color:#555;font-weight:500;display:flex;align-items:center;gap:5px}
+.hero-tag::before{content:'\2713';color:var(--verde);font-weight:800}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fruit-card{background:#fff;border-radius:20px;padding:28px 20px;text-align:center;box-shadow:var(--sombra);transition:var(--trans);cursor:pointer;position:relative;overflow:hidden}
+.fruit-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(126,209,168,0.08),transparent)}
+.fruit-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(47,111,79,0.2)}
+.f-emoji{font-size:2.8rem;margin-bottom:10px}
+.hero-fruit-img{width:88px;height:88px;display:block;object-fit:contain;object-position:center;margin:0 auto 10px;position:relative;z-index:1}
+.f-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:var(--gris)}
+.f-badge{position:absolute;top:12px;right:12px;font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:800;background:var(--mango);color:#fff;padding:3px 9px;border-radius:100px}
+.fruit-card.feat{background:var(--verde);grid-column:span 2}
+.fruit-card.feat .f-name{color:#fff}
+.stats-bar{background:var(--verde);padding:28px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-item{text-align:center;color:#fff;padding:8px}
+.stat-num{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.8rem;line-height:1}
+.stat-label{font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;opacity:.8;margin-top:4px;font-weight:500}
+#section-sobre{padding:100px 0;background:var(--crema)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.sobre-visual{position:relative;height:420px;display:flex;align-items:center;justify-content:center}
+.sobre-main{display:none}
+.sobre-logo-img{width:min(100%,560px);height:auto;display:block;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.18))}
+.sobre-float{position:relative;bottom:auto;right:auto;background:#fff;border-radius:16px;padding:20px 28px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:2}
+.sobre-float-logo{width:360px;max-width:100%;height:auto;display:block;object-fit:contain;margin:0 auto}
+.sobre-float .st{font-size:0.78rem;color:#888;margin-top:4px}
+.sobre-vals{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.sobre-val{display:flex;gap:16px;align-items:flex-start}
+.sv-icon{width:48px;height:48px;background:rgba(47,111,79,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.sv-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px}
+.sv-desc{font-size:0.85rem;color:#666;line-height:1.6}
+#section-beneficios{padding:100px 0;background:var(--verde)}
+#section-beneficios .section-title{color:#fff}
+#section-beneficios .section-sub{color:rgba(255,255,255,.7)}
+.bene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bene-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radio);padding:28px 24px;transition:var(--trans)}
+.bene-card:hover{background:rgba(255,255,255,.14);transform:translateY(-4px)}
+.bene-icon{font-size:2.4rem;margin-bottom:14px}
+.bene-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;margin-bottom:8px}
+.bene-desc{font-size:0.85rem;color:rgba(255,255,255,.7);line-height:1.65}
+#section-contacto{padding:100px 0;background:var(--crema)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-family:'Montserrat',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;border:2px solid #E8E5DE;border-radius:12px;font-family:'Open Sans',sans-serif;font-size:0.9rem;background:#fff;color:var(--gris);transition:border .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--verde)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{width:100%;background:var(--verde);color:#fff;font-size:0.9rem;font-weight:700;padding:16px;border-radius:100px;transition:var(--trans);margin-top:8px}
+.form-submit:hover{background:#24573d;transform:translateY(-2px)}
+.contact-channels{display:flex;flex-direction:column;gap:16px}
+.channel-card{background:#fff;border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:16px;box-shadow:var(--sombra);transition:var(--trans)}
+.channel-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+.ch-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.ch-icon.wapp{background:#E8FBF0}
+.ch-icon.insta{background:#FFF0F5}
+.ch-icon.mail{background:#F0F4FF}
+.ch-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem}
+.ch-handle{font-size:0.82rem;color:#777}
+footer{background:var(--gris);padding:60px 0 28px;color:#999}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-bottom:48px}
+.footer-logo{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:3px;color:#fff;margin-bottom:8px}
+.footer-logo-img{width:124px;height:auto;display:block;object-fit:contain}
+.footer-tagline{color:var(--verde-cl);font-size:0.85rem;font-weight:600;margin-bottom:16px}
+.footer-p{font-size:0.82rem;line-height:1.7;max-width:220px}
+.footer-col h4{font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+.footer-col a{display:block;font-size:0.82rem;margin-bottom:8px;color:#888;transition:color .2s;cursor:pointer}
+.footer-col a:hover{color:var(--verde-cl)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer-bottom p{font-size:0.78rem}
+#page-productos{background:#fff;padding:100px 0 0;min-height:100vh}
+.section-header{text-align:center;margin-bottom:3rem}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.product-card{background:var(--crema);border-radius:var(--radio);overflow:hidden;transition:var(--trans);cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(47,111,79,.15)}
+.product-img{height:180px;display:flex;align-items:center;justify-content:center;position:relative}
+.product-pack-img{max-width:72%;max-height:72%;width:auto;height:auto;display:block;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 20px rgba(0,0,0,.12))}
+.product-badge{position:absolute;top:12px;left:12px;font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:800;background:var(--mango);color:#fff;padding:4px 10px;border-radius:100px}
+.product-info{padding:16px}
+.product-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:6px}
+.product-desc{font-size:0.8rem;color:#777;line-height:1.5;margin-bottom:12px}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.1rem;color:var(--verde)}
+.add-btn{background:var(--verde);color:#fff;font-size:0.78rem;font-weight:700;padding:8px 16px;border-radius:100px;transition:var(--trans)}
+.add-btn:hover{background:#24573d;transform:scale(1.05)}
+#page-detalle{background:var(--crema);padding:100px 0 60px;min-height:100vh}
+.breadcrumb{font-size:0.82rem;color:#888;margin-bottom:28px;font-family:'Montserrat',sans-serif;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.breadcrumb a{color:var(--verde)}
+.breadcrumb a:hover{text-decoration:underline}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr 320px;gap:24px;align-items:start}
+.detail-main-img{background:#fff;border-radius:24px;height:480px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:var(--sombra);overflow:hidden}
+.dmi-bg{position:absolute;inset:0;opacity:.35}
+.dmi-emoji{position:relative;z-index:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,.15));font-size:9rem}
+.detail-pack-img{max-width:78%;max-height:78%;width:auto;height:auto;display:block;object-fit:contain;object-position:center}
+.detail-badges{position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.d-badge{font-family:'Montserrat',sans-serif;font-size:0.68rem;font-weight:800;padding:5px 12px;border-radius:100px}
+.d-badge.mango{background:var(--mango);color:#fff}
+.d-badge.verde{background:var(--verde);color:#fff}
+.detail-info h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:12px}
+.back-link{font-size:0.8rem;color:var(--verde);font-weight:600;cursor:pointer;margin-bottom:12px;display:inline-block}
+.back-link:hover{text-decoration:underline}
+.detail-rating{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.stars{color:var(--mango);font-size:1rem;letter-spacing:1px}
+.rating-num{font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.9rem}
+.rating-count{font-size:0.82rem;color:#888}
+.bought-badge{font-size:0.72rem;font-weight:700;font-family:'Montserrat',sans-serif;background:rgba(245,166,35,.12);color:var(--mango);padding:3px 10px;border-radius:100px}
+.detail-divider{border:none;border-top:1px solid #E8E5DE;margin:16px 0}
+.detail-price-big{font-family:'Montserrat',sans-serif;font-weight:800;font-size:2.2rem;color:var(--verde)}
+.detail-free-ship{font-size:0.8rem;color:#2e7d32;margin-top:4px;font-weight:500}
+.detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.d-tag{display:flex;align-items:center;gap:4px;font-size:0.78rem;font-weight:600;color:#555;background:rgba(47,111,79,.07);padding:5px 12px;border-radius:100px}
+.packs-label{font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;color:#555}
+.packs-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pack-option{border:2px solid #E8E5DE;border-radius:12px;padding:10px 14px;cursor:pointer;transition:var(--trans);text-align:center;min-width:72px;position:relative}
+.pack-option.active{border-color:var(--verde);background:rgba(47,111,79,.05)}
+.pack-option:hover{border-color:var(--verde-cl)}
+.pack-size{font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem}
+.pack-price{font-size:0.78rem;color:var(--verde);font-weight:600}
+.pack-best{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--mango);color:#fff;font-size:0.6rem;font-weight:800;padding:2px 8px;border-radius:100px;white-space:nowrap;font-family:'Montserrat',sans-serif}
+.features-list{list-style:none;margin-bottom:20px}
+.features-list li{font-size:0.85rem;color:#555;padding:4px 0;display:flex;align-items:center;gap:8px}
+.features-list li::before{content:'\2713';color:var(--verde);font-weight:800}
+.detail-tabs{display:flex;border-bottom:2px solid #E8E5DE;margin-bottom:20px}
+.d-tab{font-family:'Montserrat',sans-serif;font-size:0.82rem;font-weight:700;padding:10px 20px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;color:#888}
+.d-tab.active{color:var(--verde);border-bottom-color:var(--verde)}
+.tab-content{display:none;font-size:0.87rem;line-height:1.75;color:#555}
+.tab-content.active{display:block}
+.nutri-table{width:100%;border-collapse:collapse}
+.nutri-table td{padding:8px 12px;border-bottom:1px solid #f0ede6;font-size:.84rem}
+.nutri-table td:first-child{font-weight:600;color:var(--gris)}
+.nutri-table td:last-child{text-align:right;color:#666}
+.buy-box{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--sombra);position:sticky;top:90px}
+.bb-price{font-family:'Montserrat',sans-serif;font-weight:800;font-size:2rem;color:var(--verde);margin-bottom:12px}
+.bb-info{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:.82rem;color:#555}
+.bb-info span{display:flex;align-items:center;gap:6px}
+.bb-chk{color:var(--verde);font-weight:800}
+.bb-stock{color:#2e7d32;font-weight:700;font-size:.85rem;margin-bottom:16px}
+.qty-selector{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.qty-selector label{font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.qty-ctrl{display:flex;align-items:center;border:2px solid #E8E5DE;border-radius:100px;overflow:hidden}
+.qty-ctrl button{width:36px;height:36px;background:none;font-size:1.1rem;font-weight:700;transition:background .2s;cursor:pointer;border:none}
+.qty-ctrl button:hover{background:var(--crema)}
+.qty-ctrl span{padding:0 12px;font-family:'Montserrat',sans-serif;font-weight:700;min-width:32px;text-align:center}
+.bb-btn{width:100%;font-size:.9rem;font-weight:700;padding:14px;border-radius:100px;margin-bottom:10px;transition:var(--trans);cursor:pointer}
+.bb-btn.cart{background:var(--mango);color:#fff}
+.bb-btn.cart:hover{background:#e69512;transform:translateY(-2px)}
+.bb-btn.wapp{background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.bb-btn.wapp:hover{background:#1db954;transform:translateY(-2px)}
+.bb-seller{font-size:.8rem;color:#888;margin-top:12px;text-align:center}
+.bb-seller strong{color:var(--verde)}
+.bb-guarantee{font-size:.78rem;color:#888;margin-top:8px;text-align:center;border-top:1px solid #f0ede6;padding-top:12px}
+.reviews-section{margin-top:60px}
+.reviews-section h2,.related-section h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:24px}
+.reviews-summary{display:flex;gap:32px;align-items:center;background:#fff;border-radius:20px;padding:28px;box-shadow:var(--sombra);margin-bottom:24px;flex-wrap:wrap}
+.rs-big{text-align:center}
+.rs-num{font-family:'Montserrat',sans-serif;font-weight:800;font-size:3.5rem;color:var(--gris);line-height:1}
+.rs-stars{font-size:1.2rem;color:var(--mango);margin:4px 0}
+.rs-count{font-size:.8rem;color:#888}
+.rs-bars{flex:1;min-width:200px}
+.rs-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rs-bar-label{font-size:.78rem;font-weight:600;width:48px;font-family:'Montserrat',sans-serif}
+.rs-bar-track{flex:1;height:8px;background:#f0ede6;border-radius:100px;overflow:hidden}
+.rs-bar-fill{height:100%;background:var(--mango);border-radius:100px}
+.rs-bar-pct{font-size:.75rem;color:#888;width:32px;text-align:right}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.review-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.rc-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rc-avatar{width:40px;height:40px;border-radius:50%;background:var(--verde);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rc-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.88rem}
+.rc-date{font-size:.75rem;color:#aaa}
+.rc-stars{color:var(--mango);font-size:.9rem;margin-left:auto}
+.rc-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:6px}
+.rc-text{font-size:.83rem;color:#666;line-height:1.65}
+.rc-verified{font-size:.72rem;color:#2e7d32;font-weight:600;margin-top:8px}
+.related-section{margin-top:48px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1100;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:400px;max-width:100vw;background:#fff;z-index:1101;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.15)}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-header{padding:24px;border-bottom:1px solid #f0ede6;display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.2rem}
+.cart-close{background:none;font-size:1.5rem;color:#666;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cart-close:hover{background:#f5f5f5}
+.cart-items{flex:1;overflow-y:auto;padding:20px 24px}
+.cart-empty{text-align:center;padding:60px 0;color:#aaa}
+.ce-emoji{font-size:3rem;margin-bottom:12px}
+.cart-item{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid #f5f5f5}
+.ci-emoji{width:56px;height:56px;background:var(--crema);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.cart-pack-img{max-width:76%;max-height:76%;width:auto;height:auto;display:block;object-fit:contain;object-position:center}
+.ci-info{flex:1}
+.ci-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.ci-price{font-size:.85rem;color:var(--verde);font-weight:600}
+.ci-controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ci-btn{width:28px;height:28px;border-radius:50%;background:var(--crema);font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:var(--trans);border:none;cursor:pointer}
+.ci-btn:hover{background:var(--verde);color:#fff}
+.ci-qty{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;min-width:24px;text-align:center}
+.ci-remove{background:none;border:none;cursor:pointer;font-size:.8rem;color:#bbb;margin-left:auto;align-self:center;transition:color .2s}
+.ci-remove:hover{color:#e74c3c}
+.cart-footer{padding:20px 24px;border-top:1px solid #f0ede6}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ct-label{font-family:'Montserrat',sans-serif;font-weight:600;font-size:.9rem}
+.ct-amount{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.4rem;color:var(--verde)}
+.cart-wapp-btn{width:100%;background:#25D366;color:#fff;font-size:.9rem;font-weight:700;padding:16px;border-radius:100px;display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--trans)}
+.cart-wapp-btn:hover{background:#1db954;transform:translateY(-2px)}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gris);color:#fff;font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:600;padding:14px 28px;border-radius:100px;z-index:2000;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.wapp-float{position:fixed;bottom:32px;right:32px;z-index:900;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:var(--trans);animation:wpulse 3s infinite}
+.wapp-float:hover{transform:scale(1.1)}
+@keyframes wpulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.1)}}
+@media(max-width:1100px){.detail-layout{grid-template-columns:1fr 1fr 280px}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{order:-1}
+  .sobre-grid{grid-template-columns:1fr;gap:40px}
+  .sobre-visual{height:280px}
+  .bene-grid{grid-template-columns:1fr 1fr}
+  .contacto-grid,.footer-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .detail-layout{grid-template-columns:1fr;gap:20px}
+  .buy-box{position:static}
+}
+@media(max-width:650px){
+  .nav-links,.nav-cta,.nav-controls{display:none}
+  .hamburger{display:flex}
+  .bene-grid,.footer-grid,.contacto-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+}
